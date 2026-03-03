@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Megabox — GTM Strategy Map</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --navy: #0D1B3E;
+    --blue: #1A6BCC;
+    --cyan: #00C2FF;
+    --white: #FFFFFF;
+    --light: #EAF3FF;
+    --gray: #64748B;
+    --green: #00A86B;
+    --orange: #FF6B35;
+    --red: #E53E3E;
+    --yellow: #F6C90E;
+    --purple: #7C3AED;
+    --bg: #0A1628;
+    --grid: rgba(255,255,255,0.03);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,194,255,0.15);
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .header-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--cyan); letter-spacing: 3px;
+  }
+  .header-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px; font-weight: 400;
+    color: rgba(255,255,255,0.5); letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .header-badge {
+    background: rgba(0,194,255,0.1);
+    border: 1px solid rgba(0,194,255,0.3);
+    color: var(--cyan);
+    font-size: 11px; padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* ── CANVAS ── */
+  .canvas {
+    padding: 40px 32px 80px;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    margin-bottom: 16px; margin-top: 48px;
+    padding-left: 4px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  /* ── ROW ── */
+  .row {
+    display: flex; gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    border-radius: 12px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: default;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  /* COLOR VARIANTS */
+  .card-blue {
+    background: linear-gradient(135deg, #0F2A5C 0%, #0D1B3E 100%);
+    border: 1px solid rgba(26,107,204,0.35);
+  }
+  .card-blue::before { background: var(--blue); }
+
+  .card-cyan {
+    background: linear-gradient(135deg, #002F45 0%, #001C2E 100%);
+    border: 1px solid rgba(0,194,255,0.3);
+  }
+  .card-cyan::before { background: var(--cyan); }
+
+  .card-green {
+    background: linear-gradient(135deg, #003D28 0%, #001E14 100%);
+    border: 1px solid rgba(0,168,107,0.3);
+  }
+  .card-green::before { background: var(--green); }
+
+  .card-orange {
+    background: linear-gradient(135deg, #3D1F0A 0%, #1E0F05 100%);
+    border: 1px solid rgba(255,107,53,0.3);
+  }
+  .card-orange::before { background: var(--orange); }
+
+  .card-yellow {
+    background: linear-gradient(135deg, #2E2500 0%, #1A1500 100%);
+    border: 1px solid rgba(246,201,14,0.3);
+  }
+  .card-yellow::before { background: var(--yellow); }
+
+  .card-purple {
+    background: linear-gradient(135deg, #1E0B4A 0%, #110627 100%);
+    border: 1px solid rgba(124,58,237,0.35);
+  }
+  .card-purple::before { background: var(--purple); }
+
+  .card-red {
+    background: linear-gradient(135deg, #3D0A0A 0%, #1E0505 100%);
+    border: 1px solid rgba(229,62,62,0.3);
+  }
+  .card-red::before { background: var(--red); }
+
+  /* HERO CARD */
+  .card-hero {
+    background: linear-gradient(135deg, #1A6BCC 0%, #0D1B3E 60%, #003050 100%);
+    border: 1px solid rgba(0,194,255,0.4);
+    padding: 32px 36px;
+  }
+  .card-hero::before { background: linear-gradient(90deg, var(--cyan), var(--blue)); height: 4px; }
+
+  /* CARD ELEMENTS */
+  .card-tag {
+    font-size: 9px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; opacity: 0.5;
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px; font-weight: 700;
+    line-height: 1.35; margin-bottom: 10px;
+  }
+  .card-hero .card-title {
+    font-size: 22px;
+    background: linear-gradient(135deg, #fff 0%, var(--cyan) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .card-body {
+    font-size: 12px; line-height: 1.65;
+    color: rgba(255,255,255,0.6);
+  }
+  .card-stat {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 32px; font-weight: 900;
+    line-height: 1;
+    margin: 12px 0 4px;
+  }
+  .card-stat-label {
+    font-size: 11px; color: rgba(255,255,255,0.45);
+  }
+
+  /* PILLS / TAGS */
+  .pill {
+    display: inline-block;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+    margin: 3px 3px 3px 0;
+  }
+  .pill-blue { background: rgba(26,107,204,0.25); color: #6AABFF; border: 1px solid rgba(26,107,204,0.3); }
+  .pill-green { background: rgba(0,168,107,0.2); color: #4DFFB8; border: 1px solid rgba(0,168,107,0.3); }
+  .pill-orange { background: rgba(255,107,53,0.2); color: #FFAA88; border: 1px solid rgba(255,107,53,0.3); }
+  .pill-cyan { background: rgba(0,194,255,0.15); color: var(--cyan); border: 1px solid rgba(0,194,255,0.25); }
+  .pill-yellow { background: rgba(246,201,14,0.15); color: #FFE566; border: 1px solid rgba(246,201,14,0.25); }
+  .pill-purple { background: rgba(124,58,237,0.2); color: #C084FC; border: 1px solid rgba(124,58,237,0.3); }
+
+  /* LIST */
+  .card-list {
+    list-style: none;
+    margin-top: 10px;
+  }
+  .card-list li {
+    font-size: 12px; color: rgba(255,255,255,0.65);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; gap: 8px; align-items: flex-start;
+    line-height: 1.5;
+  }
+  .card-list li:last-child { border-bottom: none; }
+  .card-list li::before {
+    content: '→';
+    color: var(--cyan); flex-shrink: 0;
+    font-size: 11px; margin-top: 1px;
+  }
+  .card-list li.check::before { content: '✓'; color: var(--green); }
+  .card-list li.warn::before { content: '⚠'; color: var(--yellow); }
+  .card-list li.dot::before { content: '•'; color: var(--blue); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,194,255,0.2), transparent);
+    margin: 8px 0 14px;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: flex; gap: 12px; margin-top: 16px;
+  }
+  .stat-box {
+    flex: 1; text-align: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 12px 8px;
+  }
+  .stat-box .num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px; font-weight: 900; color: var(--cyan);
+  }
+  .stat-box .lbl { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex; gap: 0; margin-top: 10px;
+  }
+  .tl-phase {
+    flex: 1; padding: 12px 14px;
+    background: rgba(255,255,255,0.03);
+    border-right: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+  .tl-phase:last-child { border-right: none; }
+  .tl-phase-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px; color: var(--cyan);
+    letter-spacing: 2px; margin-bottom: 6px;
+  }
+  .tl-phase-title {
+    font-size: 12px; font-weight: 600; margin-bottom: 8px;
+  }
+  .tl-phase-items {
+    font-size: 11px; color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+  }
+
+  /* FUNNEL */
+  .funnel {
+    margin-top: 10px;
+  }
+  .funnel-step {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 12px; margin-bottom: 4px;
+    border-radius: 6px;
+    font-size: 12px;
+    position: relative;
+  }
+  .funnel-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px; font-weight: 700;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .funnel-text { flex: 1; }
+  .funnel-kpi {
+    font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* CHANNELS GRID */
+  .channels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-top: 10px;
+  }
+  .channel-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 12px 14px;
+  }
+  .channel-icon { font-size: 18px; margin-bottom: 6px; }
+  .channel-name { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  .channel-desc { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+  /* COMPARISON TABLE */
+  .compare {
+    margin-top: 10px; border-radius: 8px; overflow: hidden;
+  }
+  .compare-row {
+    display: flex; gap: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row.header { background: rgba(255,255,255,0.06); }
+  .compare-cell {
+    flex: 1; padding: 8px 12px;
+    font-size: 11px; color: rgba(255,255,255,0.65);
+    border-right: 1px solid rgba(255,255,255,0.05);
+  }
+  .compare-cell:last-child { border-right: none; }
+  .compare-cell.red-val { color: #FF8080; font-weight: 600; }
+  .compare-cell.green-val { color: #4DFFB8; font-weight: 600; }
+  .compare-cell.label { color: rgba(255,255,255,0.4); font-size: 10px; }
+  .compare-row.header .compare-cell { font-weight: 700; font-size: 11px; color: var(--white); }
+
+  /* ICP GRID */
+  .icp-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-top: 10px;
+  }
+  .icp-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px; padding: 10px 12px;
+  }
+  .icp-label { font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.3); text-transform: uppercase; margin-bottom: 4px; }
+  .icp-value { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.8); }
+
+  /* SIZE HELPERS */
+  .w1 { width: 260px; min-width: 260px; }
+  .w2 { width: 360px; min-width: 360px; }
+  .w3 { width: 480px; min-width: 480px; }
+  .w4 { flex: 1; min-width: 320px; }
+  .wfull { width: 100%; }
+
+  /* CONNECTOR HINT */
+  .miro-hint {
+    position: fixed; bottom: 24px; right: 24px;
+    background: rgba(0,194,255,0.1);
+    border: 1px solid rgba(0,194,255,0.3);
+    border-radius: 10px; padding: 12px 18px;
+    font-size: 11px; color: rgba(255,255,255,0.6);
+    max-width: 260px; line-height: 1.5;
+    backdrop-filter: blur(8px);
+  }
+  .miro-hint strong { color: var(--cyan); display: block; margin-bottom: 4px; }
+
+  @media (max-width: 900px) {
+    .w1, .w2, .w3, .w4 { width: 100%; min-width: unset; }
+    .row { flex-direction: column; }
+    .channels { grid-template-columns: 1fr; }
+    .icp-grid { grid-template-columns: 1fr; }
+    .timeline { flex-direction: column; }
+    .stats-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">IT MEGABOX</div>
+  <div class="header-title">GTM Strategy Map — «Приземление»</div>
+  <div class="header-badge">12-месячный план</div>
+</header>
+
+<div class="canvas">
+
+  <!-- ══════════════════════════════════════
+       БЛОК 1 — СТРАТЕГИЯ (HERO)
+  ══════════════════════════════════════ -->
+  <div class="section-label">01 — Стратегия</div>
+  <div class="row">
+
+    <div class="card card-hero w3">
+      <div class="card-tag">Концепция</div>
+      <div class="card-title">«Приземление» персонала</div>
+      <div class="card-body" style="color:rgba(255,255,255,0.75); font-size:13px; line-height:1.7;">
+        Перевод IT-сотрудников клиента в штат ООО «АйТи МегаБокс» (аккредитованная IT-компания)
+        с сохранением фактического рабочего места, задач и подчинения.
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">7,6%</div><div class="lbl">ставка взносов</div></div>
+        <div class="stat-box"><div class="num">35–45%</div><div class="lbl">экономия</div></div>
+        <div class="stat-box"><div class="num">111К₽</div><div class="lbl">на сотрудника</div></div>
+        <div class="stat-box"><div class="num">27K+</div><div class="lbl">аккред. компаний</div></div>
+      </div>
+    </div>
+
+    <div class="card card-cyan w2">
+      <div class="card-tag">Позиционирование</div>
+      <div class="card-title" style="color:var(--cyan); font-size:13px;">«Вы управляете командой —<br>мы управляем оформлением»</div>
+      <div class="divider"></div>
+      <div style="font-size:11px; color:rgba(255,255,255,0.5); margin-bottom:12px;">Ключевые сообщения по аудиториям:</div>
+      <div><span class="pill pill-blue">CFO</span> → экономия 35–45% на взносах</div>
+      <div style="margin-top:6px;"><span class="pill pill-green">HR-директор</span> → нулевая кадровая нагрузка</div>
+      <div style="margin-top:6px;"><span class="pill pill-orange">CTO</span> → гибкость команды без рисков</div>
+      <div style="margin-top:6px;"><span class="pill pill-yellow">Собственник</span> → снижение совокупных издержек</div>
+    </div>
+
+    <div class="card card-blue w1">
+      <div class="card-tag">Бизнес-модель</div>
+      <div class="card-title">Ежемесячная комиссия</div>
+      <ul class="card-list">
+        <li>~8% от ФОТ gross на каждого сотрудника</li>
+        <li>Ставка определяется индивидуально</li>
+        <li>Горизонт: 12 месяцев до устойчивого роста</li>
+        <li class="check">Пилот первый месяц — без комиссии</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════
+       БЛОК 2 — РЫНОК И ICP
+  ══════════════════════════════════════ -->
+  <div class="section-label">02 — Рынок и целевая аудитория</div>
+  <div class="row">
+
+    <div class="card card-blue w2">
+      <div class="card-tag">Макрофакторы роста</div>
+      <div class="card-title">3 драйвера рынка</div>
+      <ul class="card-list">
+        <li>Гос. льготы для аккред. IT-компаний — 7,6% vs 30,2%: прямая финансовая мотивация к «приземлению»</li>
+        <li>Дефицит IT-кадров — компании хотят снизить издержки, не теряя людей</li>
+        <li>Рост числа IT-компаний — >27 000 аккред. организаций, спрос растёт</li>
+      </ul>
+    </div>
+
+    <div class="card card-green w2">
+      <div class="card-tag">ICP — Идеальный клиент</div>
+      <div class="card-title">Профиль приоритетного клиента</div>
+      <div class="icp-grid">
+        <div class="icp-item">
+          <div class="icp-label">Отрасль</div>
+          <div class="icp-value">Финансы, ретейл, логистика, e-commerce, промышленность</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-label">IT-штат</div>
+          <div class="icp-value">10–100 IT-специалистов</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-label">Боль</div>
+          <div class="icp-value">Осознанная проблема с налогами или перегруженный HR</div>
+        </div>
+        <div class="icp-item">
+          <div class="icp-label">ЛПР</div>
+          <div class="icp-value">CFO, HR-директор, CTO, собственник</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-yellow w1">
+      <div class="card-tag">TAM → SAM → SOM</div>
+      <div class="card-title">Сегментация рынка</div>
+      <ul class="card-list">
+        <li class="dot"><strong style="color:#FFE566;">TAM</strong> — все компании с IT-штатом в РФ</li>
+        <li class="dot"><strong style="color:#FFE566;">SAM</strong> — компании 10–100 IT-спец. в целевых отраслях</li>
+        <li class="dot"><strong style="color:#FFE566;">SOM</strong> — активные лиды с осознанной болью по налогам</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════
+       БЛОК 3 — ЦЕННОСТНОЕ ПРЕДЛОЖЕНИЕ
+  ══════════════════════════════════════ -->
+  <div class="section-label">03 — Ценностное предложение</div>
+  <div class="row">
+
+    <div class="card card-cyan w2">
+      <div class="card-tag">Финансовая выгода — пример 300К з/п</div>
+      <div class="card-title">Калькулятор экономии</div>
+      <div class="compare">
+        <div class="compare-row header">
+          <div class="compare-cell">Статья</div>
+          <div class="compare-cell">Без IT Megabox</div>
+          <div class="compare-cell">С IT Megabox</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label">Зарплата на руки</div>
+          <div class="compare-cell">300 000 ₽</div>
+          <div class="compare-cell">300 000 ₽</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label">НДФЛ 13%</div>
+          <div class="compare-cell">+43 500 ₽</div>
+          <div class="compare-cell">+43 500 ₽</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label">Страховые взносы</div>
+          <div class="compare-cell red-val">+90 600 ₽ (30,2%)</div>
+          <div class="compare-cell green-val">+22 800 ₽ (7,6%)</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label">HR + больничные</div>
+          <div class="compare-cell red-val">+23 000 ₽</div>
+          <div class="compare-cell green-val">включено</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell label">Комиссия IT Megabox</div>
+          <div class="compare-cell">—</div>
+          <div class="compare-cell">+26 000 ₽</div>
+        </div>
+        <div class="compare-row" style="background:rgba(0,168,107,0.1);">
+          <div class="compare-cell" style="font-weight:700; color:#fff;">ИТОГО / мес</div>
+          <div class="compare-cell red-val" style="font-size:13px;">457 100 ₽</div>
+          <div class="compare-cell green-val" style="font-size:13px;">392 300 ₽</div>
+        </div>
+      </div>
+      <div style="margin-top:12px; padding:10px 12px; background:rgba(0,168,107,0.15); border-radius:8px; border:1px solid rgba(0,168,107,0.3);">
+        <span style="font-family:'Unbounded',sans-serif; font-size:11px; color:var(--green);">Экономия: ~64 800 ₽/мес · ~777 600 ₽/год</span>
+        <span style="font-size:11px; color:rgba(255,255,255,0.4);"> на 1 сотрудника</span>
+      </div>
+    </div>
+
+    <div class="card card-green w1">
+      <div class="card-tag">Нефинансовые выгоды</div>
+      <div class="card-title">Что берём на себя</div>
+      <ul class="card-list">
+        <li class="check">Снятие рисков трудовых споров и увольнений</li>
+        <li class="check">Полное кадровое делопроизводство</li>
+        <li class="check">Отпуска, больничные, отчётность</li>
+        <li class="check">Коммуникации с инспекциями</li>
+        <li class="check">Уплата всех налогов и взносов</li>
+        <li class="check">Выделенный координатор-менеджер</li>
+        <li class="check">Быстрое масштабирование команды</li>
+      </ul>
+    </div>
+
+    <div class="card card-orange w1">
+      <div class="card-tag">Пилотная программа</div>
+      <div class="card-title">«Попробуй без риска»</div>
+      <ul class="card-list">
+        <li class="check">5–10 сотрудников на 1 месяц</li>
+        <li class="check">Первый месяц — без комиссии</li>
+        <li class="check">Обратный перевод без штрафов</li>
+        <li class="check">Персональный куратор</li>
+        <li class="check">Отчёт: сравнение затрат до/после</li>
+      </ul>
+      <div class="divider"></div>
+      <div style="font-size:11px; color:rgba(255,255,255,0.45);">Цель: снять страх «а вдруг что-то пойдёт не так» и создать доверие через результат</div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════
+       БЛОК 4 — КАНАЛЫ ПРИВЛЕЧЕНИЯ
+  ══════════════════════════════════════ -->
+  <div class="section-label">04 — Каналы привлечения клиентов</div>
+  <div class="row">
+
+    <div class="card card-blue w2">
+      <div class="card-tag">Канал 1 — Приоритет #1</div>
+      <div class="card-title">Прямые продажи (B2B Sales)</div>
+      <div class="card-body" style="margin-bottom:12px;">Самый быстрый путь к первым клиентам. Продукт требует доверия — личные контакты критически важны.</div>
+      <div class="channels" style="grid-template-columns: 1fr 1fr;">
+        <div class="channel-item">
+          <div class="channel-icon">📧</div>
+          <div class="channel-name">Cold Email / LinkedIn</div>
+          <div class="channel-desc">Персонализированный outreach с конкретным расчётом экономии для каждой компании</div>
+        </div>
+        <div class="channel-item">
+          <div class="channel-icon">🎯</div>
+          <div class="channel-name">Таргетированный outreach</div>
+          <div class="channel-desc">Списки компаний по отраслям, контакты CFO и HR-директоров</div>
+        </div>
+      </div>
+      <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="pill pill-cyan">Цикл сделки: 8 нед – 6 мес</span>
+        <span class="pill pill-blue">KPI: 5 встреч в 1й месяц</span>
+      </div>
+    </div>
+
+    <div class="card card-purple w2">
+      <div class="card-tag">Канал 2 — Мультипликатор роста</div>
+      <div class="card-title">Партнёрская сеть</div>
+      <div class="card-body" style="margin-bottom:12px;">Партнёры с прямым доступом к целевым клиентам.</div>
+      <ul class="card-list">
+        <li>Бухгалтерские и аудиторские фирмы — уже говорят с CFO о налогах</li>
+        <li>Юридические компании (трудовое право)</li>
+        <li>HR-консультанты и рекрутинговые агентства</li>
+        <li>Бизнес-брокеры и консультанты</li>
+      </ul>
+      <div class="divider"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="pill pill-purple">Вознаграждение: 10% от 1го месяца</span>
+        <span class="pill pill-blue">Цель: 20+ партнёров к 6му мес.</span>
+      </div>
+    </div>
+
+    <div class="card card-yellow w1">
+      <div class="card-tag">Канал 3</div>
+      <div class="card-title">Контент и экспертность</div>
+      <ul class="card-list">
+        <li>Сайт с калькулятором экономии</li>
+        <li>SEO: «снизить налоги IT», «аутстафф IT 2025»</li>
+        <li>Кейсы с цифрами (анонимно)</li>
+        <li>Email-рассылка</li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="row">
+    <div class="card card-blue w2">
+      <div class="card-tag">Канал 4 — Нетворкинг</div>
+      <div class="card-title">Мероприятия</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+        <span class="pill pill-blue">HR-конференции</span>
+        <span class="pill pill-blue">IT-митапы</span>
+        <span class="pill pill-cyan">Бизнес-завтраки CFO/HR</span>
+        <span class="pill pill-green">Вебинары «-20% на IT-штат»</span>
+        <span class="pill pill-orange">Подкасты о бизнесе и налогах</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       БЛОК 5 — ВОРОНКА ПРОДАЖ
+  ══════════════════════════════════════ -->
+  <div class="section-label">05 — Воронка продаж</div>
+  <div class="row">
+
+    <div class="card card-blue w3">
+      <div class="card-tag">Этапы воронки</div>
+      <div class="card-title">Путь клиента к сделке</div>
+      <div class="funnel">
+        <div class="funnel-step" style="background:rgba(26,107,204,0.15);">
+          <div class="funnel-num" style="background:var(--blue); color:#fff;">1</div>
+          <div class="funnel-text"><strong>Осведомлённость</strong> — cold email, LinkedIn, партнёры, контент</div>
+          <div class="funnel-kpi" style="background:rgba(26,107,204,0.2); color:#6AABFF;">100+ / мес</div>
+        </div>
+        <div class="funnel-step" style="background:rgba(0,194,255,0.1);">
+          <div class="funnel-num" style="background:var(--cyan); color:var(--navy);">2</div>
+          <div class="funnel-text"><strong>Квалификация</strong> — звонок, расчёт экономии, выявление болей</div>
+          <div class="funnel-kpi" style="background:rgba(0,194,255,0.15); color:var(--cyan);">~20 / мес</div>
+        </div>
+        <div class="funnel-step" style="background:rgba(124,58,237,0.1);">
+          <div class="funnel-num" style="background:var(--purple); color:#fff;">3</div>
+          <div class="funnel-text"><strong>Встреча / демо</strong> — персональный расчёт, показ кейсов</div>
+          <div class="funnel-kpi" style="background:rgba(124,58,237,0.2); color:#C084FC;">5+ / мес</div>
+        </div>
+        <div class="funnel-step" style="background:rgba(255,107,53,0.1);">
+          <div class="funnel-num" style="background:var(--orange); color:#fff;">4</div>
+          <div class="funnel-text"><strong>Пилот</strong> — 5–10 сотрудников, 1 месяц без комиссии</div>
+          <div class="funnel-kpi" style="background:rgba(255,107,53,0.15); color:#FFAA88;">→ конверсия</div>
+        </div>
+        <div class="funnel-step" style="background:rgba(0,168,107,0.15);">
+          <div class="funnel-num" style="background:var(--green); color:#fff;">5</div>
+          <div class="funnel-text"><strong>Закрытие сделки</strong> — договор, перевод команды, старт</div>
+          <div class="funnel-kpi" style="background:rgba(0,168,107,0.2); color:#4DFFB8;">💰 выручка</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-orange w2">
+      <div class="card-tag">Работа с возражениями</div>
+      <div class="card-title">Топ возражений и ответы</div>
+      <ul class="card-list">
+        <li class="warn"><strong>«Это законно?»</strong> — аккредитация Минцифры, льгота закреплена законодательно</li>
+        <li class="warn"><strong>«Сотрудники не согласятся»</strong> — рабочее место, задачи, оплата не меняются</li>
+        <li class="warn"><strong>«Боимся потерять контроль»</strong> — вы управляете командой напрямую, мы только HR</li>
+        <li class="warn"><strong>«Долго и сложно»</strong> — пилот 5 человек, 1 месяц, без штрафов при выходе</li>
+        <li class="warn"><strong>«У нас уже есть HR»</strong> — ваш HR освобождается от рутины для стратегии</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════
+       БЛОК 6 — ДОРОЖНАЯ КАРТА
+  ══════════════════════════════════════ -->
+  <div class="section-label">06 — Дорожная карта (4 месяца)</div>
+  <div class="row">
+    <div class="card card-blue wfull">
+      <div class="card-tag">Roadmap</div>
+      <div class="card-title" style="margin-bottom:16px;">Фазы запуска и роста</div>
+      <div class="timeline">
+        <div class="tl-phase">
+          <div class="tl-phase-num">ФАЗА 1 · МЕС 1–2</div>
+          <div class="tl-phase-title" style="color:var(--cyan);">🚀 Запуск</div>
+          <div class="tl-phase-items">
+            ✓ Продуктовая документация<br>
+            ✓ Договоры, КП-шаблоны<br>
+            ✓ Онбординг-чеклисты<br>
+            ✓ Сайт с калькулятором<br>
+            ✓ Outreach: 100+ компаний/мес<br>
+            ✓ Анализ ЦА, кастдевы<br>
+            <br>
+            <span style="color:var(--green); font-weight:600;">KPI: 5–10 первых клиентов</span>
+          </div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-phase-num">ФАЗА 2 · МЕС 3–4</div>
+          <div class="tl-phase-title" style="color:var(--green);">📈 Рост</div>
+          <div class="tl-phase-items">
+            ✓ Найм партнёрского менеджера<br>
+            ✓ Реферальная программа<br>
+            ✓ 10+ активных партнёров<br>
+            ✓ Первые вебинары<br>
+            ✓ HR-конференции<br>
+            ✓ Публикация первых кейсов<br>
+            <br>
+            <span style="color:var(--green); font-weight:600;">KPI: 20+ партнёров, рост выручки</span>
+          </div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-phase-num">ФАЗА 3 · МЕС 5–8</div>
+          <div class="tl-phase-title" style="color:var(--orange);">🔥 Масштаб</div>
+          <div class="tl-phase-items">
+            ✓ Полноценный сайт<br>
+            ✓ SEO-трафик<br>
+            ✓ Контент-маркетинг<br>
+            ✓ Серийные вебинары<br>
+            ✓ Enterprise-сегмент<br>
+            ✓ Расширение команды продаж<br>
+            <br>
+            <span style="color:var(--orange); font-weight:600;">KPI: устойчивый поток лидов</span>
+          </div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-phase-num">ФАЗА 4 · МЕС 9–12</div>
+          <div class="tl-phase-title" style="color:var(--yellow);">🏆 Лидерство</div>
+          <div class="tl-phase-items">
+            ✓ Кейсы и репутация<br>
+            ✓ Партнёрская экосистема<br>
+            ✓ Выступления на конф.<br>
+            ✓ Рост среднего чека<br>
+            ✓ Повторные продажи<br>
+            ✓ Оценка и пересмотр OKR<br>
+            <br>
+            <span style="color:var(--yellow); font-weight:600;">KPI: выход в устойчивый рост</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       БЛОК 7 — ОПЕРАЦИИ И РИСКИ
+  ══════════════════════════════════════ -->
+  <div class="section-label">07 — Операции и риски</div>
+  <div class="row">
+
+    <div class="card card-cyan w2">
+      <div class="card-tag">Операционная схема</div>
+      <div class="card-title">Как работает процесс</div>
+      <ul class="card-list">
+        <li>Клиент подписывает договор о предоставлении персонала</li>
+        <li>IT-сотрудники переводятся в штат ООО «АйТи МегаБокс»</li>
+        <li>Рабочее место, задачи, подчинение — без изменений</li>
+        <li>IT Megabox начисляет и уплачивает взносы по ставке 7,6%</li>
+        <li>Клиент получает единый ежемесячный счёт</li>
+        <li>Выделенный координатор — единое окно по всем вопросам</li>
+        <li>Ежемесячный отчёт с детализацией по каждому сотруднику</li>
+      </ul>
+    </div>
+
+    <div class="card card-red w2">
+      <div class="card-tag">Риски и митигация</div>
+      <div class="card-title">Ключевые риски</div>
+      <ul class="card-list">
+        <li class="warn">Изменение налогового законодательства → мониторинг, быстрая адаптация модели</li>
+        <li class="warn">Отказ сотрудников переходить → прозрачная коммуникация, условия не меняются</li>
+        <li class="warn">Длинный цикл сделки (6+ мес) → пилот снижает барьер входа</li>
+        <li class="warn">Низкая осведомлённость о продукте → контент-маркетинг, партнёры</li>
+        <li class="warn">Конкуренты копируют модель → скорость, кейсы, репутация</li>
+      </ul>
+    </div>
+
+    <div class="card card-blue w1">
+      <div class="card-tag">Конкурентный анализ</div>
+      <div class="card-title">Позиция на рынке</div>
+      <div class="card-body">Конкуренция пока невысокая. Большинство игроков — классический аутстафф (новые специалисты) или кадровый аутсорсинг <strong>без акцента на налоговой оптимизации</strong>.</div>
+      <div class="divider"></div>
+      <div style="font-size:12px; color:var(--green); font-weight:600;">Наше УТП уникально на рынке</div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════
+       БЛОК 8 — ПЕРВЫЕ 30 ДНЕЙ
+  ══════════════════════════════════════ -->
+  <div class="section-label">08 — Первые 30 дней</div>
+  <div class="row">
+    <div class="card card-green wfull">
+      <div class="card-tag">Action Plan</div>
+      <div class="card-title" style="margin-bottom:16px;">Критически важные шаги для старта</div>
+      <div class="row" style="gap:12px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:200px;">
+          <div style="font-size:11px; color:var(--green); font-weight:700; margin-bottom:8px; letter-spacing:1px;">НЕДЕЛЯ 1</div>
+          <ul class="card-list">
+            <li class="check">Юридическая документация и шаблоны договоров</li>
+            <li class="check">Сформировать список 100 целевых компаний</li>
+            <li class="check">Написать и протестировать cold email</li>
+          </ul>
+        </div>
+        <div style="flex:1; min-width:200px;">
+          <div style="font-size:11px; color:var(--cyan); font-weight:700; margin-bottom:8px; letter-spacing:1px;">НЕДЕЛЯ 2</div>
+          <ul class="card-list">
+            <li class="check">Запустить outreach-кампанию</li>
+            <li class="check">Провести 10+ кастдев-интервью</li>
+            <li class="check">Прототип сайта с калькулятором</li>
+          </ul>
+        </div>
+        <div style="flex:1; min-width:200px;">
+          <div style="font-size:11px; color:var(--orange); font-weight:700; margin-bottom:8px; letter-spacing:1px;">НЕДЕЛЯ 3–4</div>
+          <ul class="card-list">
+            <li class="check">Первые встречи с потенциальными клиентами</li>
+            <li class="check">Запуск партнёрской программы (3–5 партнёров)</li>
+            <li class="check">Презентация КП + материалы для рассылки</li>
+          </ul>
+        </div>
+        <div style="flex:1; min-width:200px;">
+          <div style="font-size:11px; color:var(--yellow); font-weight:700; margin-bottom:8px; letter-spacing:1px;">ЦЕЛЬ МЕСЯЦА</div>
+          <ul class="card-list">
+            <li class="check">1–2 клиента на пилот</li>
+            <li class="check">5+ квалифицированных лидов в воронке</li>
+            <li class="check">Рабочие процессы полностью готовы</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /canvas -->
+
+<!-- MIRO HINT -->
+<div class="miro-hint">
+  <strong>💡 Как перенести в Miro</strong>
+  Скопируйте блоки через Ctrl+A → вставьте в Miro как текст,
+  или сделайте скриншот и разместите как изображение на доске.
+  Структура: 8 секций = 8 кластеров на доске.
+</div>
+
+</body>
+</html>
